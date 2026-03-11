@@ -1,9 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:mvvm_app/screens/taskListScreen.dart';
 import 'package:mvvm_app/screens/taskadd_screen.dart';
+import 'package:mvvm_app/view_models/taskview_model.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+      ChangeNotifierProvider(
+
+        create: (BuildContext context) {
+          TaskviewModel();
+        },
+        child: Tasklistscreen(),
+
+      )
+  );
 }
 
 class MyApp extends StatelessWidget {
